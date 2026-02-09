@@ -6,10 +6,8 @@ from dotenv import load_dotenv
 
 from profile import get_profile, get_links, get_projects, get_cv
 
-# Load env vars
-load_dotenv(override=True)
 
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = OpenAI()
 
 # Load system prompt
 with open("system_prompt.txt", "r", encoding="utf-8") as f:
