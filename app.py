@@ -19,12 +19,16 @@ if user_input:
     st.session_state.messages.append({"role": "user", "content": user_input})
     st.chat_message("user").write(user_input)
 
-        # Show a temporary "thinking..." message
-    placeholder = st.chat_message("assistant")
-    placeholder.write("🤔 Thinking...")
+    # Create a placeholder for assistant reply
+    placeholder = st.empty()
+    placeholder.chat_message("assistant").write("🤔 Thinking...")
 
     # Call agent function directly
     reply = chat_with_agent(user_input)
+
+    # Replace the placeholder with the actual reply
+    placeholder.empty()  # remove the "Thinking..." message
+    st.chat_message("assistant").write(reply)
 
     # Add assistant reply to chat
     st.session_state.messages.append({"role": "assistant", "content": reply})
