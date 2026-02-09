@@ -14,5 +14,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Expose Streamlit’s default port
 EXPOSE 8501
 
+# Inject the secret into the container
+ENV OPENAI_API_KEY=${OPENAI_API_KEY}
+
 # Command to run your Streamlit app on container start
 CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
