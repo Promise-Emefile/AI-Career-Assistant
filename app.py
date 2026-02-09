@@ -1,8 +1,10 @@
 import streamlit as st
+import time
 from agent import chat_with_agent
 
-st.title("🤖 Promise AI Career Assistant")
+st.set_page_config(page_title="🤖 Promise AI Career Assistant")
 
+# Initialize chat history
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -14,19 +16,23 @@ for msg in st.session_state.messages:
 user_input = st.chat_input("Ask me about Promise...")
 
 if user_input:
-    # Add user message to chat and session history
+    # Save and display user message
     st.session_state.messages.append({"role": "user", "content": user_input})
     st.chat_message("user").write(user_input)
 
-    # Create a placeholder for assistant reply
+    # Create assistant placeholder
     placeholder = st.chat_message("assistant")
-    placeholder.write("🤔 Thinking...")  # shows thinking immediately
 
-    # Generate reply
-    reply = chat_with_agent(user_input)
-
-    # Update placeholder with actual reply
-    placeholder.write(reply)  # replaces "Thinking..."
+    # Call agent and simulate streaming
+    full_reply = chat_with_agent(user_input)
     
-    # Add to session state **once**
-    st.session_state.messages.append({"role": "assistant", "content": reply})
+    # Optional: streaming effect
+    displayed_text = ""
+    for char in full_reply:
+        displayed_text += char
+        placeholder.write(displayed_text)
+        time.sleep(0.01)  # adjust speed, 0.01 sec per char
+    
+    # Save assistant reply once
+    st.session_state.messages.append({"role": "assistant", "content": full_reply})
+
