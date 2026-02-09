@@ -2,12 +2,7 @@
 # agent.py
 import os
 from openai import OpenAI
-from dotenv import load_dotenv
-
 from profile import get_profile, get_links, get_projects, get_cv
-
-
-client = OpenAI()
 
 # Load system prompt
 with open("system_prompt.txt", "r", encoding="utf-8") as f:
@@ -37,8 +32,18 @@ TOOLS = [
     }
 ]
 
+def get_client():
+    """
+    Returns a properly initialized OpenAI client using the HF secret.
+    """
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("OPENAI_API_KEY is not set in environment!")
+    return OpenAI(api_key=api_key)
 
 def chat_with_agent(user_input: str) -> str:
+    client = get_client()  # initialize client here, inside the function
+
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": user_input}
@@ -83,3 +88,4 @@ def chat_with_agent(user_input: str) -> str:
         return final_response.choices[0].message.content
 
     return msg.content
+
