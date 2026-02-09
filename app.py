@@ -19,9 +19,11 @@ if user_input:
     st.session_state.messages.append({"role": "user", "content": user_input})
     st.chat_message("user").write(user_input)
 
+    with st.spinner("Thinking..."):
+            reply = chat_with_agent(user_input)
 
-    # Call agent function directly
-    reply = chat_with_agent(user_input)
+    #replace thinking
+    placeholder.write(reply)
 
 
     # Add assistant reply to chat
