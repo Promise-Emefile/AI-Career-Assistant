@@ -1,14 +1,15 @@
 ---
-title: Streamlit Template Space
+title: AI Career Assistant
 emoji: 🚀
 colorFrom: red
 colorTo: red
 sdk: docker
 app_port: 8501
 tags:
-  - streamlit
+- streamlit
 pinned: false
-short_description: Streamlit template space
+short_description: AI Chatbot that interacts with recruiters on my behalf.
+license: mit
 ---
 
 # Welcome to Streamlit!
