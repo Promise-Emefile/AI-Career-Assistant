@@ -33,5 +33,4 @@ if user_input:
 
     # Add assistant reply to chat
     st.session_state.messages.append({"role": "assistant", "content": reply})
-    st.chat_message("assistant").write(reply)
 
