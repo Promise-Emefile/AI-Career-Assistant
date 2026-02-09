@@ -4,6 +4,8 @@ import os
 from openai import OpenAI
 from profile import get_profile, get_links, get_projects, get_cv
 
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])  
+
 # Load system prompt
 with open("system_prompt.txt", "r", encoding="utf-8") as f:
     SYSTEM_PROMPT = f.read()
