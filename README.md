@@ -1,6 +1,6 @@
 ---
 title: AI Career Assistant
-emoji: 🚀
+emoji: 🚀 
 colorFrom: red
 colorTo: red
 sdk: docker
